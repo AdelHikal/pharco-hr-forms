@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pharco Corporation — Job Application</title>
+  <style>
+    :root {
+      --orange:  #F49220;
+      --orange-d:#D07A14;
+      --orange-l:#FEF3E2;
+      --gray:    #4A4A4A;
+      --gray-lt: #F7F7F7;
+      --border:  #E2E2E2;
+      --muted:   #999;
+      --white:   #ffffff;
+      --radius:  10px;
+      --shadow:  0 8px 40px rgba(0,0,0,.10);
+    }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px 60px;
+    }
+    .card { width:100%; max-width:480px; background:var(--white); border-radius:20px; box-shadow:var(--shadow); overflow:hidden; }
+    .card-header {
+      background: linear-gradient(160deg, #3a3a3a 0%, #4A4A4A 100%);
+      padding: 28px 32px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--orange);
+    }
+    .logo-plate {
+      display: inline-block;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 12px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.18);
+    }
+    .logo-plate img { display:block; height:48px; width:auto; }
+    .form-title { color:#fff; font-size:1.25rem; font-weight:700; margin-bottom:3px; }
+    .form-sub   { color:rgba(255,255,255,.5); font-size:.74rem; letter-spacing:1px; text-transform:uppercase; }
+    .card-body { padding:28px 32px 32px; }
+    .field { margin-bottom:18px; }
+    label { display:block; font-size:.75rem; font-weight:700; color:var(--gray); margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px; }
+    label .req { color:var(--orange); margin-left:2px; }
+    input, select { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:var(--radius); font-family:inherit; font-size:.92rem; color:var(--gray); background:var(--white); outline:none; transition:border-color .2s, box-shadow .2s; -webkit-appearance:none; }
+    input::placeholder { color:#c5c5c5; }
+    input:focus, select:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(244,146,32,.15); }
+    input.err, select.err { border-color:#e05555; box-shadow:0 0 0 3px rgba(224,85,85,.1); }
+    select { cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 13px center; padding-right:36px; }
+    .field-err { display:none; font-size:.72rem; color:#e05555; margin-top:4px; }
+    .field-err.show { display:block; }
+    .ph-row { display:flex; }
+    .ph-pre { padding:12px 11px; background:var(--gray-lt); border:1.5px solid var(--border); border-right:none; border-radius:var(--radius) 0 0 var(--radius); font-size:.84rem; color:var(--muted); display:flex; align-items:center; gap:4px; white-space:nowrap; }
+    .ph-row input { border-radius:0 var(--radius) var(--radius) 0; }
+    .up-zone { border:2px dashed var(--border); border-radius:var(--radius); padding:20px 16px; text-align:center; cursor:pointer; transition:border-color .2s, background .2s; }
+    .up-zone:hover, .up-zone.over { border-color:var(--orange); background:var(--orange-l); }
+    .up-zone input { display:none; }
+    .up-ico { width:40px; height:40px; background:var(--orange-l); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 9px; }
+    .up-ico svg { width:18px; height:18px; }
+    .up-zone h4 { font-size:.86rem; font-weight:700; color:var(--gray); margin-bottom:3px; }
+    .up-zone p  { font-size:.72rem; color:var(--muted); }
+    .fmt-row { display:flex; gap:5px; justify-content:center; margin-top:7px; }
+    .fmt { font-size:.64rem; padding:2px 7px; border-radius:20px; background:var(--orange-l); border:1px solid #f5c87a; color:var(--orange-d); font-weight:700; }
+    .fp { display:none; align-items:center; gap:9px; padding:9px 12px; background:var(--orange-l); border-radius:8px; margin-top:8px; }
+    .fp.show { display:flex; }
+    .fp-ic { width:32px; height:32px; background:var(--orange); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .fp-info { flex:1; min-width:0; }
+    .fp-info strong { font-size:.82rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--gray); }
+    .fp-info span { font-size:.7rem; color:var(--muted); }
+    .fp-rm { cursor:pointer; color:#e05555; font-size:.95rem; flex-shrink:0; }
+    .btn-sub { width:100%; padding:14px; background:linear-gradient(135deg, var(--orange), var(--orange-d)); color:#fff; border:none; border-radius:var(--radius); font-family:inherit; font-size:.96rem; font-weight:700; cursor:pointer; margin-top:6px; box-shadow:0 4px 16px rgba(244,146,32,.38); display:flex; align-items:center; justify-content:center; gap:7px; transition:opacity .2s, transform .15s; }
+    .btn-sub:hover { opacity:.93; transform:translateY(-1px); }
+    .btn-sub:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .divider { border:none; border-top:1px solid var(--border); margin:22px 0; }
+    .success { display:none; text-align:center; padding:36px 24px; }
+    .success.show { display:block; }
+    .s-icon { width:68px; height:68px; background:#EAFAF1; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+    .success h3 { font-size:1.2rem; color:var(--gray); margin-bottom:8px; }
+    .success p  { font-size:.86rem; color:var(--muted); line-height:1.65; max-width:320px; margin:0 auto; }
+    .ref-box { display:inline-block; margin-top:16px; padding:7px 18px; background:var(--orange-l); border:1px solid #f5c87a; border-radius:8px; font-size:.8rem; color:var(--gray); }
+    .ref-box strong { color:var(--orange-d); }
+    .foot { margin-top:18px; font-size:.7rem; color:#bbb; text-align:center; max-width:480px; }
+    .foot a { color:var(--orange-d); text-decoration:none; }
+    @media(max-width:480px){ .card-body{ padding:22px 18px 26px } .card-header{ padding:22px 18px 20px } }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <div class="logo-plate">
+      <img src="https://pharco.org/img/logo.png" alt="Pharco Corporation"/>
+    </div>
+    <div class="form-title">Job Application</div>
+    <div class="form-sub">Human Resources · Careers</div>
+  </div>
+  <div class="card-body" id="form-wrap">
+    <form id="app-form"
+          action="https://script.google.com/macros/s/AKfycbxBlmRpl3p4HTicDWLb6VL36k_m5ljMn5Rmwbi9XSyTTYR_tjtlhovzZ1enKwmq34Gx/exec"
+          method="POST"
+          onsubmit="return handleSubmit(event)">
+      <input type="hidden" name="form_type" value="Job Application"/>
+      <input type="hidden" name="timestamp" id="ts"/>
+      <div class="field">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" name="full_name" id="full_name" placeholder="e.g. Ahmed Hassan" autocomplete="name"/>
+        <span class="field-err" id="err-full_name">Full name is required</span>
+      </div>
+      <div class="field">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="email" name="email" id="email" placeholder="your.email@example.com" autocomplete="email"/>
+        <span class="field-err" id="err-email">A valid email is required</span>
+      </div>
+      <div class="field">
+        <label>Phone Number <span class="req">*</span></label>
+        <div class="ph-row">
+          <span class="ph-pre">🇪🇬 +20</span>
+          <input type="tel" name="phone" id="phone" placeholder="1XX XXX XXXX" maxlength="11"/>
+        </div>
+        <span class="field-err" id="err-phone">Phone number is required</span>
+      </div>
+      <div class="field">
+        <label>Department <span class="req">*</span></label>
+        <select name="department" id="department">
+          <option value="">— Select a Department —</option>
+          <optgroup label="Manufacturing">
+            <option>Production – Solid Dosage</option>
+            <option>Production – Liquid / Injectables</option>
+            <option>Quality Control (QC)</option>
+            <option>Quality Assurance (QA)</option>
+            <option>Regulatory Affairs</option>
+          </optgroup>
+          <optgroup label="Research">
+            <option>Pharmaceutical R&amp;D</option>
+            <option>Analytical Development</option>
+            <option>Clinical Research</option>
+          </optgroup>
+          <optgroup label="Commercial">
+            <option>Medical Sales</option>
+            <option>Marketing</option>
+            <option>Export &amp; International Sales</option>
+          </optgroup>
+          <optgroup label="Corporate">
+            <option>Finance &amp; Accounting</option>
+            <option>Human Resources</option>
+            <option>Information Technology</option>
+            <option>Supply Chain &amp; Logistics</option>
+            <option>Legal &amp; Compliance</option>
+          </optgroup>
+          <option value="Other">Other</option>
+        </select>
+        <span class="field-err" id="err-department">Please select a department</span>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label>Resume / CV <span class="req">*</span></label>
+        <div class="up-zone" id="cv-zone" onclick="document.getElementById('cv-file').click()">
+          <input type="file" id="cv-file" name="cv" accept=".pdf,.doc,.docx" onchange="pickFile(this)"/>
+          <div class="up-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F49220" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <h4>Drag &amp; drop or click to browse</h4>
+          <p>Max 5 MB</p>
+          <div class="fmt-row"><span class="fmt">PDF</span><span class="fmt">DOC</span><span class="fmt">DOCX</span></div>
+        </div>
+        <div class="fp" id="cv-fp">
+          <div class="fp-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="fp-info"><strong id="cv-name"></strong><span id="cv-sz"></span></div>
+          <span class="fp-rm" onclick="removeFile()">✕</span>
+        </div>
+        <span class="field-err" id="err-cv">Please upload your CV</span>
+      </div>
+      <button type="submit" class="btn-sub" id="sub-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+        Submit Application
+      </button>
+    </form>
+    <div class="success" id="success">
+      <div class="s-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A8A3C" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h3>Application Submitted!</h3>
+      <p>Thank you for applying to Pharco Corporation. Our HR team will be in touch within <strong>5–7 business days</strong>.</p>
+      <div class="ref-box">Reference: <strong id="ref-no"></strong></div>
+    </div>
+  </div>
+</div>
+<p class="foot">© 2025 Pharco Corporation · <a href="mailto:hr@pharco.org">hr@pharco.org</a></p>
+<script>
+  document.getElementById('ts').value = new Date().toISOString();
+  function pickFile(input) {
+    const f = input.files[0]; if (!f) return;
+    document.getElementById('cv-name').textContent = f.name;
+    document.getElementById('cv-sz').textContent = (f.size/1024/1024).toFixed(2)+' MB';
+    document.getElementById('cv-fp').classList.add('show');
+    document.getElementById('cv-zone').style.display = 'none';
+    clrErr('cv');
+  }
+  function removeFile() {
+    document.getElementById('cv-file').value = '';
+    document.getElementById('cv-fp').classList.remove('show');
+    document.getElementById('cv-zone').style.display = '';
+  }
+  function dropFile(e) {
+    e.preventDefault();
+    document.getElementById('cv-zone').classList.remove('over');
+    document.getElementById('cv-file').files = e.dataTransfer.files;
+    document.getElementById('cv-file').dispatchEvent(new Event('change'));
+  }
+  function showErr(id, msg) {
+    const e = document.getElementById('err-'+id), i = document.getElementById(id);
+    if (msg) e.textContent = msg;
+    e.classList.add('show'); if (i) i.classList.add('err');
+  }
+  function clrErr(id) {
+    const e = document.getElementById('err-'+id), i = document.getElementById(id);
+    if (e) e.classList.remove('show'); if (i) i.classList.remove('err');
+  }
+  ['full_name','email','phone','department'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener('input', () => clrErr(id)); el.addEventListener('change', () => clrErr(id)); }
+  });
+  async function handleSubmit(e) {
+    e.preventDefault();
+    let ok = true;
+    const name = document.getElementById('full_name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const dept = document.getElementById('department').value;
+    const cv = document.getElementById('cv-file').files[0];
+    if (!name) { showErr('full_name','Full name is required'); ok=false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('email','Valid email required'); ok=false; }
+    if (!phone) { showErr('phone','Phone is required'); ok=false; }
+    if (!dept) { showErr('department','Please select a department'); ok=false; }
+    if (!cv) { showErr('cv','Please upload your CV'); ok=false; }
+    if (!ok) return;
+    const btn = document.getElementById('sub-btn');
+    btn.disabled = true;
+    btn.innerHTML = 'Submitting…';
+    const payload = { form_type: 'Job Application', timestamp: new Date().toISOString(), full_name: name, email: email, phone: '+20' + phone, department: dept, cv_filename: cv ? cv.name : '' };
+    try { await fetch(document.getElementById('app-form').action, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); } catch(err) {}
+    const ref = 'JA-' + Date.now().toString(36).toUpperCase();
+    document.getElementById('ref-no').textContent = ref;
+    document.getElementById('app-form').style.display = 'none';
+    document.getElementById('success').classList.add('show');
+  }
+</script>
+</body>
+</html>
